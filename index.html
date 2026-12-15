@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@500;600&family=Pinyon+Script&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
   <!-- Global SVG defs for watercolor paper grain, brush-stroke masks & soft glow -->
@@ -55,36 +55,11 @@
   <!-- Main Storybook Stage (9:16 centered on desktop, full-bleed on mobile) -->
   <main class="storybook-shell" id="storybookShell">
     <div class="stage" id="stage" role="region" aria-label="Dr. Varsha and Dr. Manav Wedding Invitation Storybook">
-      <!-- Top utility bar -->
+      <!-- Top utility bar (music toggle only) -->
       <header class="top-hud">
-        <button type="button" class="hud-pill" id="btnEventsMenu" aria-label="Open Events and Schedule Menu" title="Events &amp; Schedule">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-            <line x1="4" y1="7" x2="20" y2="7" />
-            <line x1="4" y1="12" x2="20" y2="12" />
-            <line x1="4" y1="17" x2="15" y2="17" />
-          </svg>
-          <span>Events</span>
-        </button>
-
-        <div class="hud-center">
-          <button type="button" class="hud-pill hud-pill--compact" id="btnAutoplay" aria-pressed="true" title="Toggle Autoplay / Manual Pacing">
-            <span class="autoplay-dot" aria-hidden="true"></span>
-            <span id="autoplayLabel">Auto</span>
-          </button>
-        </div>
-
+        <div></div>
         <div class="hud-right">
-          <button type="button" class="hud-pill hud-pill--compact" id="btnInfoSheet" aria-label="Venue, Calendar &amp; RSVP" title="Venue, Calendar &amp; RSVP">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="4" width="18" height="18" rx="2" />
-              <line x1="16" y1="2" x2="16" y2="6" />
-              <line x1="8" y1="2" x2="8" y2="6" />
-              <line x1="3" y1="10" x2="21" y2="10" />
-            </svg>
-            <span>Details</span>
-          </button>
-
-          <button type="button" class="hud-pill hud-pill--icon" id="btnMusic" aria-pressed="false" aria-label="Play background music (Mann Mast Magan instrumental)" title="Music: Mann Mast Magan (Instrumental)">
+          <button type="button" class="hud-pill hud-pill--icon" id="btnMusic" aria-pressed="false" aria-label="Play background music" title="Play / Pause Music">
             <svg class="icon-music-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M9 18V5l12-2v13" />
               <circle cx="6" cy="18" r="3" />
@@ -117,13 +92,7 @@
               <span class="script-amp stagger-item" style="--d: 1.05s">&amp;</span>
               <h1 class="script-name stagger-item" style="--d: 1.35s">Dr. Manav</h1>
             </div>
-            <p class="hero-tagline stagger-item" style="--d: 1.85s">
-              THE BEGINNING OF OUR FAVOURITE STORY
-              <svg class="heart-glyph-svg" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M19.8 13.5 C17.0 7.2, 7.4 8.2, 8.4 16.2 C9.4 23.2, 16.8 28.5, 21.2 33.4" />
-                <path d="M18.6 33.8 C22.8 28.2, 31.6 21.2, 31.4 14.4 C31.2 7.6, 22.4 7.0, 19.4 13.8" />
-              </svg>
-            </p>
+            <p class="hero-tagline stagger-item" style="--d: 1.85s">THE BEGINNING OF OUR FAVOURITE STORY<svg class="heart-glyph-svg" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M19.8 13.5 C17.0 7.2, 7.4 8.2, 8.4 16.2 C9.4 23.2, 16.8 28.5, 21.2 33.4" /><path d="M18.6 33.8 C22.8 28.2, 31.6 21.2, 31.4 14.4 C31.2 7.6, 22.4 7.0, 19.4 13.8" /></svg></p>
           </div>
         </section>
 
@@ -313,7 +282,7 @@
     </div>
   </main>
 
-  <script src="scenes.js?v=4"></script>
-  <script src="app.js?v=4"></script>
+  <script src="scenes.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

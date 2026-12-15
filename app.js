@@ -140,19 +140,21 @@
     rafId = requestAnimationFrame(tick);
   }
 
-  btnAutoplay.addEventListener("click", () => {
-    autoplay = !autoplay;
-    btnAutoplay.setAttribute("aria-pressed", String(autoplay));
-    autoplayLabel.textContent = autoplay ? "Auto" : "Manual";
-    sceneElapsed = 0;
-  });
+  if (btnAutoplay) {
+    btnAutoplay.addEventListener("click", () => {
+      autoplay = !autoplay;
+      btnAutoplay.setAttribute("aria-pressed", String(autoplay));
+      if (autoplayLabel) autoplayLabel.textContent = autoplay ? "Auto" : "Manual";
+      sceneElapsed = 0;
+    });
+  }
 
   btnPrev.addEventListener("click", prevScene);
   btnNext.addEventListener("click", nextScene);
   btnReplay.addEventListener("click", () => {
     autoplay = true;
-    btnAutoplay.setAttribute("aria-pressed", "true");
-    autoplayLabel.textContent = "Auto";
+    if (btnAutoplay) btnAutoplay.setAttribute("aria-pressed", "true");
+    if (autoplayLabel) autoplayLabel.textContent = "Auto";
     goToScene(0);
   });
 
@@ -236,9 +238,9 @@
     });
   }
 
-  btnEventsMenu.addEventListener("click", () => openSheet("eventsDrawer"));
-  btnInfoSheet.addEventListener("click", () => openSheet("infoSheet"));
-  btnOutroDetails.addEventListener("click", () => openSheet("infoSheet"));
+  if (btnEventsMenu) btnEventsMenu.addEventListener("click", () => openSheet("eventsDrawer"));
+  if (btnInfoSheet) btnInfoSheet.addEventListener("click", () => openSheet("infoSheet"));
+  if (btnOutroDetails) btnOutroDetails.addEventListener("click", () => openSheet("infoSheet"));
   document.querySelectorAll("[data-close]").forEach((el) => {
     el.addEventListener("click", closeAllSheets);
   });
