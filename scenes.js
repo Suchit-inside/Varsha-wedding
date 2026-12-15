@@ -236,10 +236,6 @@
         ${floatingPetals(["#F3B5BD", "#FAF0E6", "#E89CA4"])}
         ${floatingSparkles("#FFF7D6", 6)}
         ${butterfly(335, 250, "butterfly-glide-alt", "#F4B6C2")}
-        ${warmGlowHalo(84, 756, 14, "candle-flicker")}
-        ${warmGlowHalo(128, 706, 12, "candle-flicker")}
-        ${warmGlowHalo(320, 706, 12, "candle-flicker")}
-        ${warmGlowHalo(362, 756, 14, "candle-flicker")}
         ${birdFlock(360, 395, "bird-flock", "#7A5252")}
       `, 'class="scene-overlay-svg"')}
     `,

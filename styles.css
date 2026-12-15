@@ -522,16 +522,6 @@ body {
   50% { opacity: 0.85; transform: translateX(4px) scaleX(1.18); }
 }
 
-.candle-flicker {
-  animation: candleFlicker 2.1s ease-in-out infinite;
-}
-
-@keyframes candleFlicker {
-  0%, 100% { opacity: 0.55; transform: scale(0.95); }
-  35% { opacity: 0.95; transform: scale(1.06); }
-  65% { opacity: 0.7; transform: scale(0.98); }
-}
-
 .butterfly-glide {
   animation: butterflyPath 12s ease-in-out infinite;
 }
