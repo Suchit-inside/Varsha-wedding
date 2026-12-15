@@ -89,15 +89,26 @@
     if (current > 0) swipeHint.classList.add("is-hidden");
   }
 
-  function goToScene(index) {
+  function triggerBrushTransition() {
+    brushVeil.classList.remove("is-wiping");
+    void brushVeil.offsetWidth;
+    brushVeil.classList.add("is-wiping");
+  }
+
+  function goToScene(index, { skipWipe = false } = {}) {
     if (index < 0 || index >= scenes.length || index === current) return;
+    isTransitioning = true;
+    if (!skipWipe) triggerBrushTransition();
     current = index;
     sceneElapsed = 0;
     updateUI();
     scenesViewport.scrollTo({
       top: index * scenesViewport.clientHeight,
-      behavior: "auto",
+      behavior: "smooth",
     });
+    setTimeout(() => {
+      isTransitioning = false;
+    }, 520);
   }
 
   function nextScene() {

@@ -563,9 +563,18 @@ body {
   white-space: nowrap;
 }
 
-.heart-glyph {
+.heart-glyph,
+.heart-glyph-svg {
   color: #4a352d;
   font-size: 1.15em;
+}
+
+.heart-glyph-svg {
+  display: inline-block;
+  width: 1.35em;
+  height: 1.35em;
+  margin-left: 0.25em;
+  vertical-align: -0.26em;
 }
 
 /* Scene 2: Save the Date */
