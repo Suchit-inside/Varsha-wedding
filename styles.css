@@ -542,29 +542,22 @@ body {
     transform 1.15s cubic-bezier(0.2, 0.65, 0.3, 1) var(--d, 0ms);
 }
 
+.stagger-item:not(.monogram-wrap):not(.outro-actions) {
+  clip-path: inset(0 100% 0 0);
+  transition:
+    clip-path 1.15s cubic-bezier(0.2, 0.65, 0.3, 1) var(--d, 0ms),
+    opacity 1.15s ease var(--d, 0ms),
+    transform 1.15s cubic-bezier(0.2, 0.65, 0.3, 1) var(--d, 0ms);
+}
+
 .scene.is-active .stagger-item,
 .scene.has-entered .stagger-item {
   opacity: 1;
   transform: translate3d(0, var(--parallax-y, 0px), 0);
 }
 
-/* Calligraphy brush unveil on script headings */
-.script-name,
-.invite-script-lead,
-.event-script-title {
-  clip-path: inset(0 100% 0 0);
-  transition:
-    clip-path 1.4s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0.2s),
-    opacity 1.15s ease var(--d, 0.2s),
-    transform 1.15s cubic-bezier(0.2, 0.65, 0.3, 1) var(--d, 0.2s);
-}
-
-.scene.is-active .script-name,
-.scene.has-entered .script-name,
-.scene.is-active .invite-script-lead,
-.scene.has-entered .invite-script-lead,
-.scene.is-active .event-script-title,
-.scene.has-entered .event-script-title {
+.scene.is-active .stagger-item:not(.monogram-wrap):not(.outro-actions),
+.scene.has-entered .stagger-item:not(.monogram-wrap):not(.outro-actions) {
   clip-path: inset(0 -4% 0 -2%);
 }
 
