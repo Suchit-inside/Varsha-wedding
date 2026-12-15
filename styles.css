@@ -260,14 +260,13 @@ body {
   transition: width 0.12s linear;
 }
 
-/* Scenes Viewport — Vertical Scroll-Snap Storybook */
+/* Scenes Viewport — Smooth Continuous Vertical Scroll */
 .scenes-viewport {
   position: relative;
   width: 100%;
   height: 100%;
   overflow-y: auto;
   overflow-x: hidden;
-  scroll-snap-type: y mandatory;
   scroll-behavior: smooth;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -283,8 +282,6 @@ body {
   height: 100%;
   container-type: size;
   flex-shrink: 0;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -324,7 +321,8 @@ body {
     filter 1.1s var(--ease-watercolor);
 }
 
-.scene.is-active .scene-bg-img {
+.scene.is-active .scene-bg-img,
+.scene.has-entered .scene-bg-img {
   opacity: 1;
   transform: scale(1);
   filter: blur(0px);
@@ -369,7 +367,12 @@ body {
 .scene.is-active .layer-mountains,
 .scene.is-active .layer-trees,
 .scene.is-active .layer-decor,
-.scene.is-active .layer-border {
+.scene.is-active .layer-border,
+.scene.has-entered .layer-sky,
+.scene.has-entered .layer-mountains,
+.scene.has-entered .layer-trees,
+.scene.has-entered .layer-decor,
+.scene.has-entered .layer-border {
   opacity: 1;
   transform: none;
 }
@@ -505,7 +508,8 @@ body {
   transition-delay: var(--d, 0.2s);
 }
 
-.scene.is-active .stagger-item {
+.scene.is-active .stagger-item,
+.scene.has-entered .stagger-item {
   opacity: 1;
   transform: translateY(0);
 }

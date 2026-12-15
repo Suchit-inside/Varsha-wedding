@@ -34,7 +34,7 @@
   const stage = document.getElementById("stage");
 
   let current = 0;
-  let autoplay = true;
+  let autoplay = false;
   let sceneElapsed = 0;
   let lastTick = performance.now();
   let rafId = null;
@@ -81,7 +81,10 @@
   });
 
   function updateUI() {
-    scenes.forEach((sc, i) => sc.classList.toggle("is-active", i === current));
+    scenes.forEach((sc, i) => {
+      sc.classList.toggle("is-active", i === current);
+      if (i === current) sc.classList.add("has-entered");
+    });
     document.querySelectorAll(".scene-dot").forEach((d, i) => d.classList.toggle("is-active", i === current));
     document.querySelectorAll(".chapter-item").forEach((c, i) => c.classList.toggle("is-current", i === current));
     btnPrev.disabled = current === 0;
@@ -174,25 +177,39 @@
     }
   });
 
-  // Vertical scroll-snap observer — syncs active scene & animations on manual vertical scroll
+  // Continuous scroll observer — reveals scenes smoothly as they enter viewport (like localhost:8080)
   const sceneObserver = new IntersectionObserver(
     (entries) => {
-      if (isTransitioning) return;
       entries.forEach((entry) => {
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.55) {
-          const idx = Number(entry.target.getAttribute("data-scene"));
-          if (!Number.isNaN(idx) && idx !== current) {
-            current = idx;
-            sceneElapsed = 0;
-            updateUI();
+        if (entry.isIntersecting) {
+          entry.target.classList.add("has-entered");
+          if (!isTransitioning && entry.intersectionRatio >= 0.45) {
+            const idx = Number(entry.target.getAttribute("data-scene"));
+            if (!Number.isNaN(idx) && idx !== current) {
+              current = idx;
+              sceneElapsed = 0;
+              updateUI();
+            }
           }
         }
       });
     },
-    { root: scenesViewport, threshold: 0.55 }
+    { root: scenesViewport, threshold: [0.12, 0.45] }
   );
 
   scenes.forEach((sc) => sceneObserver.observe(sc));
+
+  // Forward wheel scroll from desktop backdrop into the invitation viewport
+  window.addEventListener(
+    "wheel",
+    (e) => {
+      if (document.querySelector(".sheet-drawer.is-open")) return;
+      if (!scenesViewport.contains(e.target)) {
+        scenesViewport.scrollTop += e.deltaY;
+      }
+    },
+    { passive: true }
+  );
 
   // Horizontal swipe support (vertical scroll is handled natively by scroll-snap)
   let touchStartX = 0;
