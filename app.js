@@ -164,6 +164,24 @@
     }
   });
 
+  // Subtle scroll-driven parallax depth on scene content
+  function updateParallax() {
+    const viewTop = scenesViewport.scrollTop;
+    const viewH = scenesViewport.clientHeight || 1;
+    scenes.forEach((sc) => {
+      const centerDelta = (sc.offsetTop + sc.offsetHeight / 2) - (viewTop + viewH / 2);
+      const norm = Math.max(-1, Math.min(1, centerDelta / viewH));
+      const content = sc.querySelector(".scene-content");
+      if (content) {
+        content.style.setProperty("--parallax-y", `${(norm * 14).toFixed(1)}px`);
+      }
+    });
+  }
+
+  scenesViewport.addEventListener("scroll", () => {
+    requestAnimationFrame(updateParallax);
+  }, { passive: true });
+
   // Continuous scroll observer — reveals scenes smoothly as they enter viewport (like localhost:8080)
   const sceneObserver = new IntersectionObserver(
     (entries) => {

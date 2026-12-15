@@ -128,14 +128,24 @@
     return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="rgba(255, 224, 130, 0.55)" class="${cls}" filter="url(#soft-glow)" />`;
   }
 
-  function floatingSparkles(color = "#FDE68A", count = 8) {
+  function floatingSparkles(color = "#FDE68A", count = 8, cls = "sparkle-rise") {
     const pts = [
       [58, 130, 0], [392, 145, 1.2], [75, 490, 2.4], [375, 465, 0.7],
-      [115, 620, 1.8], [340, 605, 3.1], [210, 560, 2.1], [275, 190, 1.4]
+      [115, 620, 1.8], [340, 605, 3.1], [210, 560, 2.1], [275, 190, 1.4],
+      [145, 680, 0.9], [305, 665, 2.7]
     ];
     return pts.slice(0, count).map(([x, y, delay], i) =>
-      `<circle cx="${x}" cy="${y}" r="${i % 2 === 0 ? 1.8 : 1.3}" fill="${color}" class="sparkle-rise" style="animation-delay:${delay}s" />`
+      `<circle cx="${x}" cy="${y}" r="${i % 2 === 0 ? 2.0 : 1.4}" fill="${color}" class="${cls}" style="animation-delay:${delay}s" />`
     ).join("");
+  }
+
+  function poolShimmer() {
+    return `
+      <g class="water-shimmer" opacity="0.45">
+        <ellipse cx="185" cy="690" rx="34" ry="2.2" fill="#FFFDF2" />
+        <ellipse cx="295" cy="725" rx="42" ry="2.4" fill="#FFFDF2" style="animation-delay:1.2s" />
+        <ellipse cx="235" cy="758" rx="28" ry="2" fill="#FFFDF2" style="animation-delay:2.1s" />
+      </g>`;
   }
 
   const artMap = {
@@ -146,7 +156,8 @@
     scene1: () => `
       <img class="scene-bg-img layer-sky" src="assets/scene1-bg.jpg?v=3" alt="" />
       ${svgWrap(`
-        ${floatingSparkles("#FDE68A", 6)}
+        ${floatingPetals(["#F7D6DA", "#FAF0E6", "#FDE68A"])}
+        ${floatingSparkles("#FDE68A", 8)}
         ${warmGlowHalo(27, 150, 14, "lantern-glow")}
         ${warmGlowHalo(422, 168, 14, "lantern-glow")}
         ${warmGlowHalo(55, 52, 8, "twinkle")}
@@ -162,6 +173,7 @@
       <img class="scene-bg-img layer-sky" src="assets/scene3-bg.jpg?v=3" alt="" />
       ${svgWrap(`
         ${floatingPetals(["#FDE68A", "#FAF0E6", "#FCD34D"])}
+        ${floatingSparkles("#FFFDF2", 6)}
         <circle cx="95" cy="180" r="2.2" fill="#FFFDF2" class="twinkle" />
         <circle cx="210" cy="145" r="2.6" fill="#FFFDF2" class="twinkle-2" />
         <circle cx="330" cy="195" r="2" fill="#FFFDF2" class="twinkle-3" />
@@ -172,7 +184,8 @@
     scene3: () => `
       <img class="scene-bg-img layer-sky" src="assets/scene2-bg.jpg?v=3" alt="" />
       ${svgWrap(`
-        ${floatingSparkles("#FFF7D6", 6)}
+        ${floatingPetals(["#F5C6CC", "#FAF0E6", "#EBD8B7"])}
+        ${floatingSparkles("#FFF7D6", 8)}
         ${warmGlowHalo(28, 150, 14, "lantern-glow")}
         ${warmGlowHalo(422, 168, 14, "lantern-glow")}
         ${warmGlowHalo(55, 52, 8, "twinkle")}
@@ -184,7 +197,7 @@
     scene4: () => `
       <img class="scene-bg-img layer-sky" src="assets/scene4-bg.jpg" alt="" />
       ${svgWrap(`
-        ${floatingSparkles("#FDE68A", 8)}
+        ${floatingSparkles("#FDE68A", 10, "firefly-drift")}
       `, 'class="scene-overlay-svg"')}
     `,
 
@@ -192,6 +205,7 @@
       <img class="scene-bg-img layer-sky" src="assets/scene5-bg.jpg" alt="" />
       ${svgWrap(`
         ${floatingPetals(["#F59E0B", "#FBBF24", "#FDE047"])}
+        ${poolShimmer()}
         ${warmGlowHalo(172, 616, 10, "lantern-glow")}
         ${warmGlowHalo(206, 616, 10, "lantern-glow")}
         ${warmGlowHalo(242, 616, 10, "lantern-glow")}
@@ -203,6 +217,7 @@
       <img class="scene-bg-img layer-sky" src="assets/scene6-bg.jpg" alt="" />
       ${svgWrap(`
         ${floatingPetals(["#F3B5BD", "#FAF0E6", "#E89CA4"])}
+        ${floatingSparkles("#FFF7D6", 6)}
         ${warmGlowHalo(84, 756, 14, "lantern-glow")}
         ${warmGlowHalo(128, 706, 12, "lantern-glow")}
         ${warmGlowHalo(320, 706, 12, "lantern-glow")}
@@ -214,6 +229,8 @@
     scene7: () => `
       <img class="scene-bg-img layer-sky" src="assets/scene7-bg.jpg" alt="" />
       ${svgWrap(`
+        ${floatingPetals(["#F7D6DA", "#FAF0E6", "#FDE68A"])}
+        ${floatingSparkles("#FDE68A", 8)}
         ${warmGlowHalo(27, 150, 14, "lantern-glow")}
         ${warmGlowHalo(422, 168, 14, "lantern-glow")}
         ${warmGlowHalo(55, 52, 8, "twinkle")}
