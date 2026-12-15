@@ -193,8 +193,7 @@ body {
 }
 
 .hud-pill:hover {
-  background: rgba(255, 252, 245, 0.96);
-  transform: translateY(-1px);
+  background: rgba(255, 252, 245, 0.85);
 }
 
 .hud-pill:active {
@@ -899,21 +898,11 @@ body {
   border: 1px solid currentColor;
   background: rgba(255, 250, 240, 0.16);
   backdrop-filter: blur(2px);
-  transition: transform 0.2s ease, background 0.2s ease, opacity 0.2s ease;
 }
 
 .event-venue--gold .venue-link {
   background: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.72);
-}
-
-.venue-link:hover {
-  transform: translateY(-1px);
-  background: rgba(255, 250, 240, 0.28);
-}
-
-.event-venue--gold .venue-link:hover {
-  background: rgba(255, 255, 255, 0.16);
 }
 
 .event-date--gold,
@@ -1009,16 +998,6 @@ body {
   animation: ctaSoftPulse 3.6s ease-in-out infinite;
 }
 
-@keyframes ctaSoftPulse {
-  0%, 100% { transform: scale(1); box-shadow: 0 8px 20px rgba(139, 30, 36, 0.28); }
-  50% { transform: scale(1.025); box-shadow: 0 12px 26px rgba(139, 30, 36, 0.38); }
-}
-
-.cta-btn--primary:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 10px 24px rgba(139, 30, 36, 0.36);
-}
-
 .cta-btn--ghost {
   background: rgba(250, 245, 235, 0.88);
   color: var(--maroon);
@@ -1060,11 +1039,6 @@ body {
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
   transition: transform 0.2s ease, opacity 0.2s ease;
-}
-
-.nav-arrow:hover:not(:disabled) {
-  transform: scale(1.06);
-  background: #fffcf5;
 }
 
 .nav-arrow:disabled {
