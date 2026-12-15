@@ -186,11 +186,23 @@
 
   scenes.forEach((sc) => sceneObserver.observe(sc));
 
+  function disableAutoplayOnManualScroll() {
+    if (autoplay) {
+      autoplay = false;
+      if (btnAutoplay) btnAutoplay.setAttribute("aria-pressed", "false");
+      if (autoplayLabel) autoplayLabel.textContent = "Manual";
+    }
+  }
+
+  scenesViewport.addEventListener("wheel", disableAutoplayOnManualScroll, { passive: true });
+  scenesViewport.addEventListener("touchmove", disableAutoplayOnManualScroll, { passive: true });
+
   // Forward wheel scroll from desktop backdrop into the invitation viewport
   window.addEventListener(
     "wheel",
     (e) => {
       if (document.querySelector(".sheet-drawer.is-open")) return;
+      disableAutoplayOnManualScroll();
       if (!scenesViewport.contains(e.target)) {
         scenesViewport.scrollTop += e.deltaY;
       }
