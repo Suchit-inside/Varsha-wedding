@@ -124,15 +124,20 @@
       .join("");
   }
 
-  function butterfly(x, y, cls = "butterfly-glide", color = "#E8B86D") {
+  function butterfly(x, y, cls = "butterfly-glide", color = "#E8B86D", accent = "#FFF6E5") {
     return `
       <g class="${cls}" transform="translate(${x}, ${y})">
         <g class="butterfly-wings">
-          <path d="M0 0 C-7 -9 -15 -6 -12 2 C-10 7 -3 5 0 1 Z" fill="${color}" opacity="0.78" />
-          <path d="M0 0 C7 -9 15 -6 12 2 C10 7 3 5 0 1 Z" fill="${color}" opacity="0.78" />
-          <path d="M0 1 C-6 3 -10 10 -5 12 C-1 13 0 6 0 1 Z" fill="${color}" opacity="0.65" />
-          <path d="M0 1 C6 3 10 10 5 12 C1 13 0 6 0 1 Z" fill="${color}" opacity="0.65" />
-          <line x1="0" y1="-3" x2="0" y2="8" stroke="#6B4423" stroke-width="1" stroke-linecap="round" />
+          <!-- Delicate watercolor forewings & hindwings -->
+          <path d="M0 -1 C-6 -12 -18 -11 -16 -1 C-15 5 -6 4 0 1 Z" fill="${color}" opacity="0.82" />
+          <path d="M0 -1 C6 -12 18 -11 16 -1 C15 5 6 4 0 1 Z" fill="${color}" opacity="0.82" />
+          <path d="M-2 -2 C-6 -9 -14 -8 -13 -2 C-12 2 -6 2 -2 0 Z" fill="${accent}" opacity="0.45" />
+          <path d="M2 -2 C6 -9 14 -8 13 -2 C12 2 6 2 2 0 Z" fill="${accent}" opacity="0.45" />
+          <path d="M0 1 C-5 3 -12 11 -6 14 C-2 15 0 8 0 1 Z" fill="${color}" opacity="0.68" />
+          <path d="M0 1 C5 3 12 11 6 14 C2 15 0 8 0 1 Z" fill="${color}" opacity="0.68" />
+          <!-- Body & antennae -->
+          <line x1="0" y1="-4" x2="0" y2="9" stroke="#5A3D28" stroke-width="1.1" stroke-linecap="round" />
+          <path d="M0 -4 Q-3 -8 -5 -9 M0 -4 Q3 -8 5 -9" fill="none" stroke="#5A3D28" stroke-width="0.7" stroke-linecap="round" />
         </g>
       </g>`;
   }
