@@ -139,6 +139,44 @@
     ).join("");
   }
 
+  function valleyMist(y = 485) {
+    return `
+      <g class="valley-mist" opacity="0.55">
+        <ellipse cx="140" cy="${y}" rx="135" ry="18" fill="rgba(255, 252, 245, 0.42)" filter="url(#soft-glow)" />
+        <ellipse cx="320" cy="${y + 18}" rx="150" ry="20" fill="rgba(245, 248, 252, 0.36)" filter="url(#soft-glow)" style="animation-delay:3.5s" />
+      </g>`;
+  }
+
+  function starlightGlints() {
+    const stars = [
+      [68, 128, 0, 5.5], [154, 102, 1.1, 4.5], [295, 118, 2.3, 5.2],
+      [382, 146, 0.6, 4.8], [112, 175, 1.9, 4.2], [340, 188, 2.9, 4.6]
+    ];
+    return stars.map(([x, y, delay, s]) => `
+      <path class="starlight-glint" style="animation-delay:${delay}s"
+        d="M${x} ${y - s} Q${x} ${y} ${x + s} ${y} Q${x} ${y} ${x} ${y + s} Q${x} ${y} ${x - s} ${y} Q${x} ${y} ${x} ${y - s} Z"
+        fill="#FFF9DB" />
+    `).join("");
+  }
+
+  function realRosePetals(count = 6) {
+    const specs = [
+      { left: "14%", dur: "11s", delay: "0s", size: "18px", drift: "26px" },
+      { left: "34%", dur: "13s", delay: "2.4s", size: "15px", drift: "-22px" },
+      { left: "58%", dur: "12s", delay: "1.1s", size: "19px", drift: "18px" },
+      { left: "78%", dur: "14s", delay: "3.8s", size: "16px", drift: "-28px" },
+      { left: "24%", dur: "12.5s", delay: "5.2s", size: "14px", drift: "24px" },
+      { left: "68%", dur: "11.5s", delay: "4.1s", size: "17px", drift: "-18px" },
+    ];
+    return `<div class="real-petals-layer" aria-hidden="true">${specs
+      .slice(0, count)
+      .map(
+        (p) =>
+          `<img class="real-petal" src="assets/rose-petal-real.png" alt="" style="--left:${p.left};--dur:${p.dur};--delay:${p.delay};--size:${p.size};--drift:${p.drift};" />`
+      )
+      .join("")}</div>`;
+  }
+
   const artMap = {
     monogram: () => `
       <img class="monogram-img" src="assets/vm-logo.png?v=1" alt="VM Monogram" />
@@ -146,8 +184,9 @@
 
     scene1: () => `
       <img class="scene-bg-img layer-sky" src="assets/scene1-bg.jpg?v=3" alt="" />
+      ${realRosePetals(5)}
       ${svgWrap(`
-        ${floatingPetals(["#F7D6DA", "#FAF0E6", "#FDE68A"])}
+        ${valleyMist(495)}
         ${floatingSparkles("#FDE68A", 8)}
         ${warmGlowHalo(27, 150, 14, "lantern-glow")}
         ${warmGlowHalo(422, 168, 14, "lantern-glow")}
@@ -163,6 +202,7 @@
     scene2: () => `
       <img class="scene-bg-img layer-sky" src="assets/scene3-bg.jpg?v=3" alt="" />
       ${svgWrap(`
+        ${valleyMist(480)}
         ${floatingPetals(["#FDE68A", "#FAF0E6", "#FCD34D"])}
         ${floatingSparkles("#FFFDF2", 6)}
         <circle cx="95" cy="180" r="2.2" fill="#FFFDF2" class="twinkle" />
@@ -175,6 +215,7 @@
     scene3: () => `
       <img class="scene-bg-img layer-sky" src="assets/scene2-bg.jpg?v=3" alt="" />
       ${svgWrap(`
+        ${valleyMist(485)}
         ${floatingPetals(["#F5C6CC", "#FAF0E6", "#EBD8B7"])}
         ${floatingSparkles("#FFF7D6", 8)}
         ${warmGlowHalo(28, 150, 14, "lantern-glow")}
@@ -188,6 +229,7 @@
     scene4: () => `
       <img class="scene-bg-img layer-sky" src="assets/scene4-bg.jpg" alt="" />
       ${svgWrap(`
+        ${starlightGlints()}
         ${floatingSparkles("#FDE68A", 10, "firefly-drift")}
       `, 'class="scene-overlay-svg"')}
     `,
@@ -205,8 +247,8 @@
 
     scene6: () => `
       <img class="scene-bg-img layer-sky" src="assets/scene6-bg.jpg" alt="" />
+      ${realRosePetals(6)}
       ${svgWrap(`
-        ${floatingPetals(["#F3B5BD", "#FAF0E6", "#E89CA4"])}
         ${floatingSparkles("#FFF7D6", 6)}
         ${birdFlock(360, 395, "bird-flock", "#7A5252")}
       `, 'class="scene-overlay-svg"')}
@@ -215,6 +257,7 @@
     scene7: () => `
       <img class="scene-bg-img layer-sky" src="assets/scene7-bg.jpg" alt="" />
       ${svgWrap(`
+        ${valleyMist(495)}
         ${floatingPetals(["#F7D6DA", "#FAF0E6", "#FDE68A"])}
         ${floatingSparkles("#FDE68A", 8)}
         ${warmGlowHalo(27, 150, 14, "lantern-glow")}
