@@ -892,16 +892,29 @@ body {
 }
 
 .venue-link {
+  display: inline-block;
   color: inherit;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-  text-decoration-color: currentColor;
-  transition: opacity 0.2s ease;
+  text-decoration: none;
+  padding: 0.85cqh 2.5cqh;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  background: rgba(255, 250, 240, 0.16);
+  backdrop-filter: blur(2px);
+  transition: transform 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+}
+
+.event-venue--gold .venue-link {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.72);
 }
 
 .venue-link:hover {
-  opacity: 0.78;
+  transform: translateY(-1px);
+  background: rgba(255, 250, 240, 0.28);
+}
+
+.event-venue--gold .venue-link:hover {
+  background: rgba(255, 255, 255, 0.16);
 }
 
 .event-date--gold,
