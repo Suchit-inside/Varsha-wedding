@@ -891,6 +891,19 @@ body {
   margin-top: 1.6cqh;
 }
 
+.venue-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: currentColor;
+  transition: opacity 0.2s ease;
+}
+
+.venue-link:hover {
+  opacity: 0.78;
+}
+
 .event-date--gold,
 .event-time--gold,
 .event-venue--gold {
