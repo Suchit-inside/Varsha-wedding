@@ -242,24 +242,6 @@ body {
   box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.22);
 }
 
-/* Autoplay thin progress bar */
-.autoplay-progress {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  z-index: 26;
-  background: rgba(184, 134, 11, 0.14);
-}
-
-.autoplay-progress__fill {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, var(--gold), var(--maroon), var(--gold-bright));
-  transition: width 0.12s linear;
-}
-
 /* Scenes Viewport — Smooth Continuous Vertical Scroll */
 .scenes-viewport {
   position: relative;

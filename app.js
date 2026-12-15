@@ -20,7 +20,6 @@
   const dotsWrap = document.getElementById("sceneDots");
   const chapterList = document.getElementById("chapterList");
   const scheduleGrid = document.getElementById("scheduleGrid");
-  const autoplayFill = document.getElementById("autoplayFill");
   const btnPrev = document.getElementById("btnPrev");
   const btnNext = document.getElementById("btnNext");
   const btnAutoplay = document.getElementById("btnAutoplay");
@@ -34,7 +33,7 @@
   const stage = document.getElementById("stage");
 
   let current = 0;
-  let autoplay = false;
+  let autoplay = true;
   let sceneElapsed = 0;
   let lastTick = performance.now();
   let rafId = null;
@@ -122,7 +121,7 @@
     if (current > 0) goToScene(current - 1);
   }
 
-  // Autoplay loop
+  // Autoplay loop (smoothly advances scenes without progress bar)
   function tick(now) {
     const dt = now - lastTick;
     lastTick = now;
@@ -130,15 +129,9 @@
 
     if (autoplay && !anySheetOpen && current < scenes.length - 1) {
       sceneElapsed += dt;
-      const pct = Math.min(100, (sceneElapsed / SCENE_DURATION_MS) * 100);
-      autoplayFill.style.width = `${pct}%`;
       if (sceneElapsed >= SCENE_DURATION_MS) {
         goToScene(current + 1);
       }
-    } else if (!autoplay) {
-      autoplayFill.style.width = `${((current + 1) / scenes.length) * 100}%`;
-    } else if (current === scenes.length - 1) {
-      autoplayFill.style.width = "100%";
     }
     rafId = requestAnimationFrame(tick);
   }
