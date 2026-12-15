@@ -644,11 +644,10 @@ body {
 }
 
 .heart-glyph-svg {
-  display: inline-block;
-  width: 1.75em;
-  height: 1.75em;
-  margin-left: 0;
-  vertical-align: -0.4em;
+  display: block;
+  width: 1.9em;
+  height: 1.9em;
+  margin: 0.8cqh auto 0;
   transform-origin: center;
   animation: heartBeatSoft 3.4s ease-in-out infinite;
 }
