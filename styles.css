@@ -564,7 +564,7 @@ body {
 /* Scene 1: Hero & Monogram */
 .scene-content--hero {
   justify-content: flex-start;
-  padding: 16.5cqh 16px 0;
+  padding: 13.2cqh 16px 0;
   height: 100%;
 }
 
@@ -573,7 +573,7 @@ body {
   overflow: hidden;
   width: 19cqh;
   height: auto;
-  margin-bottom: 1.4cqh;
+  margin-bottom: 3.4cqh;
 }
 
 .monogram-wrap::after {
