@@ -128,6 +128,16 @@
     return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="rgba(255, 224, 130, 0.55)" class="${cls}" filter="url(#soft-glow)" />`;
   }
 
+  function floatingSparkles(color = "#FDE68A", count = 8) {
+    const pts = [
+      [58, 130, 0], [392, 145, 1.2], [75, 490, 2.4], [375, 465, 0.7],
+      [115, 620, 1.8], [340, 605, 3.1], [210, 560, 2.1], [275, 190, 1.4]
+    ];
+    return pts.slice(0, count).map(([x, y, delay], i) =>
+      `<circle cx="${x}" cy="${y}" r="${i % 2 === 0 ? 1.8 : 1.3}" fill="${color}" class="sparkle-rise" style="animation-delay:${delay}s" />`
+    ).join("");
+  }
+
   const artMap = {
     monogram: () => `
       <img class="monogram-img" src="assets/vm-logo.png?v=1" alt="VM Monogram" />
@@ -136,6 +146,7 @@
     scene1: () => `
       <img class="scene-bg-img layer-sky" src="assets/scene1-bg.jpg?v=3" alt="" />
       ${svgWrap(`
+        ${floatingSparkles("#FDE68A", 6)}
         ${warmGlowHalo(27, 150, 14, "lantern-glow")}
         ${warmGlowHalo(422, 168, 14, "lantern-glow")}
         ${warmGlowHalo(55, 52, 8, "twinkle")}
@@ -150,6 +161,7 @@
     scene2: () => `
       <img class="scene-bg-img layer-sky" src="assets/scene3-bg.jpg?v=3" alt="" />
       ${svgWrap(`
+        ${floatingPetals(["#FDE68A", "#FAF0E6", "#FCD34D"])}
         <circle cx="95" cy="180" r="2.2" fill="#FFFDF2" class="twinkle" />
         <circle cx="210" cy="145" r="2.6" fill="#FFFDF2" class="twinkle-2" />
         <circle cx="330" cy="195" r="2" fill="#FFFDF2" class="twinkle-3" />
@@ -160,6 +172,7 @@
     scene3: () => `
       <img class="scene-bg-img layer-sky" src="assets/scene2-bg.jpg?v=3" alt="" />
       ${svgWrap(`
+        ${floatingSparkles("#FFF7D6", 6)}
         ${warmGlowHalo(28, 150, 14, "lantern-glow")}
         ${warmGlowHalo(422, 168, 14, "lantern-glow")}
         ${warmGlowHalo(55, 52, 8, "twinkle")}
@@ -169,7 +182,10 @@
     `,
 
     scene4: () => `
-      <img class="scene-bg-img layer-sky" src="assets/scene4-bg.jpg?v=3" alt="" />
+      <img class="scene-bg-img layer-sky" src="assets/scene4-bg.jpg" alt="" />
+      ${svgWrap(`
+        ${floatingSparkles("#FDE68A", 8)}
+      `, 'class="scene-overlay-svg"')}
     `,
 
     scene5: () => `
