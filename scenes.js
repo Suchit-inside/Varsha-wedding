@@ -124,6 +124,19 @@
       .join("");
   }
 
+  function butterfly(x, y, cls = "butterfly-glide", color = "#E8B86D") {
+    return `
+      <g class="${cls}" transform="translate(${x}, ${y})">
+        <g class="butterfly-wings">
+          <path d="M0 0 C-7 -9 -15 -6 -12 2 C-10 7 -3 5 0 1 Z" fill="${color}" opacity="0.78" />
+          <path d="M0 0 C7 -9 15 -6 12 2 C10 7 3 5 0 1 Z" fill="${color}" opacity="0.78" />
+          <path d="M0 1 C-6 3 -10 10 -5 12 C-1 13 0 6 0 1 Z" fill="${color}" opacity="0.65" />
+          <path d="M0 1 C6 3 10 10 5 12 C1 13 0 6 0 1 Z" fill="${color}" opacity="0.65" />
+          <line x1="0" y1="-3" x2="0" y2="8" stroke="#6B4423" stroke-width="1" stroke-linecap="round" />
+        </g>
+      </g>`;
+  }
+
   function warmGlowHalo(cx, cy, r = 18, cls = "lantern-glow") {
     return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="rgba(255, 224, 130, 0.55)" class="${cls}" filter="url(#soft-glow)" />`;
   }
@@ -177,6 +190,7 @@
       ${svgWrap(`
         ${floatingPetals(["#FDE68A", "#FAF0E6", "#FCD34D"])}
         ${floatingSparkles("#FFFDF2", 6)}
+        ${butterfly(92, 235, "butterfly-glide", "#F3C677")}
         <circle cx="95" cy="180" r="2.2" fill="#FFFDF2" class="twinkle" />
         <circle cx="210" cy="145" r="2.6" fill="#FFFDF2" class="twinkle-2" />
         <circle cx="330" cy="195" r="2" fill="#FFFDF2" class="twinkle-3" />
@@ -221,10 +235,11 @@
       ${svgWrap(`
         ${floatingPetals(["#F3B5BD", "#FAF0E6", "#E89CA4"])}
         ${floatingSparkles("#FFF7D6", 6)}
-        ${warmGlowHalo(84, 756, 14, "lantern-glow")}
-        ${warmGlowHalo(128, 706, 12, "lantern-glow")}
-        ${warmGlowHalo(320, 706, 12, "lantern-glow")}
-        ${warmGlowHalo(362, 756, 14, "lantern-glow")}
+        ${butterfly(335, 250, "butterfly-glide-alt", "#F4B6C2")}
+        ${warmGlowHalo(84, 756, 14, "candle-flicker")}
+        ${warmGlowHalo(128, 706, 12, "candle-flicker")}
+        ${warmGlowHalo(320, 706, 12, "candle-flicker")}
+        ${warmGlowHalo(362, 756, 14, "candle-flicker")}
         ${birdFlock(360, 395, "bird-flock", "#7A5252")}
       `, 'class="scene-overlay-svg"')}
     `,
