@@ -16,7 +16,6 @@
 
   const scenesViewport = document.getElementById("scenesViewport");
   const scenes = Array.from(document.querySelectorAll(".scene"));
-  const brushVeil = document.getElementById("brushVeil");
   const dotsWrap = document.getElementById("sceneDots");
   const chapterList = document.getElementById("chapterList");
   const scheduleGrid = document.getElementById("scheduleGrid");
@@ -93,16 +92,9 @@
     if (current > 0 && swipeHint) swipeHint.classList.add("is-hidden");
   }
 
-  function triggerBrushTransition() {
-    brushVeil.classList.remove("is-wiping");
-    void brushVeil.offsetWidth;
-    brushVeil.classList.add("is-wiping");
-  }
-
-  function goToScene(index, { skipWipe = false } = {}) {
+  function goToScene(index) {
     if (index < 0 || index >= scenes.length || index === current) return;
     isTransitioning = true;
-    if (!skipWipe) triggerBrushTransition();
     current = index;
     sceneElapsed = 0;
     updateUI();
@@ -112,7 +104,7 @@
     });
     setTimeout(() => {
       isTransitioning = false;
-    }, 520);
+    }, 600);
   }
 
   function nextScene() {
