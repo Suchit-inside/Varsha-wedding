@@ -496,7 +496,9 @@ body {
 }
 
 .water-shimmer ellipse {
-  animation: waterRipple 4.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: waterRipple 3.6s ease-in-out infinite;
 }
 
 @keyframes sparkleFloat {
@@ -516,8 +518,8 @@ body {
 }
 
 @keyframes waterRipple {
-  0%, 100% { opacity: 0.25; transform: scaleX(0.92); }
-  50% { opacity: 0.65; transform: scaleX(1.08); }
+  0%, 100% { opacity: 0.2; transform: translateX(-4px) scaleX(0.85); }
+  50% { opacity: 0.85; transform: translateX(4px) scaleX(1.18); }
 }
 
 /* Scene Content & Staggered Text */

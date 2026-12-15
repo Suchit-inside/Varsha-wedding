@@ -141,10 +141,13 @@
 
   function poolShimmer() {
     return `
-      <g class="water-shimmer" opacity="0.45">
-        <ellipse cx="185" cy="690" rx="34" ry="2.2" fill="#FFFDF2" />
-        <ellipse cx="295" cy="725" rx="42" ry="2.4" fill="#FFFDF2" style="animation-delay:1.2s" />
-        <ellipse cx="235" cy="758" rx="28" ry="2" fill="#FFFDF2" style="animation-delay:2.1s" />
+      <g class="water-shimmer">
+        <ellipse cx="155" cy="658" rx="34" ry="3" fill="#FFFBE6" />
+        <ellipse cx="310" cy="672" rx="42" ry="3.2" fill="#FFFBE6" style="animation-delay:0.8s" />
+        <ellipse cx="220" cy="702" rx="48" ry="3.4" fill="#FFFDF2" style="animation-delay:1.5s" />
+        <ellipse cx="135" cy="734" rx="30" ry="2.8" fill="#FFFBE6" style="animation-delay:2.1s" />
+        <ellipse cx="335" cy="744" rx="38" ry="3" fill="#FFFDF2" style="animation-delay:0.4s" />
+        <ellipse cx="245" cy="772" rx="44" ry="3.2" fill="#FFFBE6" style="animation-delay:1.9s" />
       </g>`;
   }
 
