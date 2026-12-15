@@ -139,18 +139,6 @@
     ).join("");
   }
 
-  function poolShimmer() {
-    return `
-      <g class="water-shimmer">
-        <ellipse cx="155" cy="658" rx="34" ry="3" fill="#FFFBE6" />
-        <ellipse cx="310" cy="672" rx="42" ry="3.2" fill="#FFFBE6" style="animation-delay:0.8s" />
-        <ellipse cx="220" cy="702" rx="48" ry="3.4" fill="#FFFDF2" style="animation-delay:1.5s" />
-        <ellipse cx="135" cy="734" rx="30" ry="2.8" fill="#FFFBE6" style="animation-delay:2.1s" />
-        <ellipse cx="335" cy="744" rx="38" ry="3" fill="#FFFDF2" style="animation-delay:0.4s" />
-        <ellipse cx="245" cy="772" rx="44" ry="3.2" fill="#FFFBE6" style="animation-delay:1.9s" />
-      </g>`;
-  }
-
   const artMap = {
     monogram: () => `
       <img class="monogram-img" src="assets/vm-logo.png?v=1" alt="VM Monogram" />
@@ -208,7 +196,6 @@
       <img class="scene-bg-img layer-sky" src="assets/scene5-bg.jpg" alt="" />
       ${svgWrap(`
         ${floatingPetals(["#F59E0B", "#FBBF24", "#FDE047"])}
-        ${poolShimmer()}
         ${warmGlowHalo(172, 616, 10, "lantern-glow")}
         ${warmGlowHalo(206, 616, 10, "lantern-glow")}
         ${warmGlowHalo(242, 616, 10, "lantern-glow")}
