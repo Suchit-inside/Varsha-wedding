@@ -747,7 +747,7 @@ body {
 }
 
 .family-connector {
-  font-family: var(--font-script);
+  font-family: "Great Vibes", "Cormorant Garamond", cursive;
   font-size: 3.4cqh;
   color: #6e5544;
   margin: 0.35cqh 0;
