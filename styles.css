@@ -522,41 +522,6 @@ body {
   50% { opacity: 0.85; transform: translateX(4px) scaleX(1.18); }
 }
 
-.butterfly-glide {
-  animation: butterflyPath 12s ease-in-out infinite;
-}
-
-.butterfly-glide-alt {
-  animation: butterflyPathAlt 14s ease-in-out infinite;
-}
-
-.butterfly-wings {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: wingFlap 0.45s ease-in-out infinite alternate;
-}
-
-@keyframes wingFlap {
-  0% { transform: scaleX(1) scaleY(1); }
-  100% { transform: scaleX(0.32) scaleY(1.06); }
-}
-
-@keyframes butterflyPath {
-  0% { transform: translate(82px, 245px) rotate(-8deg); opacity: 0; }
-  12% { opacity: 0.92; }
-  45% { transform: translate(175px, 195px) rotate(10deg); }
-  75% { transform: translate(265px, 225px) rotate(-6deg); opacity: 0.9; }
-  100% { transform: translate(340px, 175px) rotate(8deg); opacity: 0; }
-}
-
-@keyframes butterflyPathAlt {
-  0% { transform: translate(355px, 260px) rotate(10deg); opacity: 0; }
-  12% { opacity: 0.92; }
-  50% { transform: translate(250px, 210px) rotate(-12deg); }
-  82% { transform: translate(155px, 235px) rotate(6deg); opacity: 0.9; }
-  100% { transform: translate(95px, 185px) rotate(-8deg); opacity: 0; }
-}
-
 /* Scene Content & Staggered Text */
 .scene-content {
   position: relative;
