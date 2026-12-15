@@ -272,48 +272,9 @@
     });
   }
 
-  // Interactive petal & sparkle burst on tap
-  function spawnTapBurst(originEl) {
-    if (!originEl || !stage) return;
-    const rect = originEl.getBoundingClientRect();
-    const stageRect = stage.getBoundingClientRect();
-    const cx = rect.left - stageRect.left + rect.width / 2;
-    const cy = rect.top - stageRect.top + rect.height / 2;
-
-    const layer = document.createElement("div");
-    layer.className = "tap-burst-layer";
-    const colors = ["#F3B5BD", "#FDE68A", "#D4AF37", "#E89CA4", "#FAF0E6"];
-    for (let i = 0; i < 14; i++) {
-      const p = document.createElement("span");
-      p.className = "tap-burst-particle";
-      const angle = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.3;
-      const dist = 46 + Math.random() * 68;
-      p.style.left = `${cx}px`;
-      p.style.top = `${cy}px`;
-      p.style.background = colors[i % colors.length];
-      p.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
-      p.style.setProperty("--ty", `${Math.sin(angle) * dist - 18}px`);
-      p.style.setProperty("--rot", `${Math.round((Math.random() - 0.5) * 320)}deg`);
-      layer.appendChild(p);
-    }
-    stage.appendChild(layer);
-    setTimeout(() => layer.remove(), 1600);
-  }
-
-  const monogramWrap = document.querySelector(".monogram-wrap");
-  if (monogramWrap) {
-    monogramWrap.style.cursor = "pointer";
-    monogramWrap.addEventListener("click", () => spawnTapBurst(monogramWrap));
-  }
-
   if (btnEventsMenu) btnEventsMenu.addEventListener("click", () => openSheet("eventsDrawer"));
   if (btnInfoSheet) btnInfoSheet.addEventListener("click", () => openSheet("infoSheet"));
-  if (btnOutroDetails) {
-    btnOutroDetails.addEventListener("click", () => {
-      spawnTapBurst(btnOutroDetails);
-      openSheet("infoSheet");
-    });
-  }
+  if (btnOutroDetails) btnOutroDetails.addEventListener("click", () => openSheet("infoSheet"));
   document.querySelectorAll("[data-close]").forEach((el) => {
     el.addEventListener("click", closeAllSheets);
   });
