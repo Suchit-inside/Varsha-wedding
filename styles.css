@@ -270,6 +270,25 @@ body {
   justify-content: center;
 }
 
+.scene:not(:first-child) {
+  margin-top: -7cqh;
+}
+
+.scene:first-child .scene-art {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 90%, transparent 100%);
+}
+
+.scene:not(:first-child):not(:last-child) .scene-art {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 9%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 9%, #000 91%, transparent 100%);
+}
+
+.scene:last-child .scene-art {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 9%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 9%, #000 100%);
+}
+
 .scene.is-active {
   z-index: 5;
 }
