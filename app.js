@@ -41,13 +41,15 @@
 
   // Build scene dots & chapter drawer & schedule pills
   CHAPTERS.forEach((ch, idx) => {
-    const dot = document.createElement("button");
-    dot.type = "button";
-    dot.className = "scene-dot" + (idx === 0 ? " is-active" : "");
-    dot.setAttribute("role", "tab");
-    dot.setAttribute("aria-label", `Scene ${idx + 1}: ${ch.title}`);
-    dot.addEventListener("click", () => goToScene(idx));
-    dotsWrap.appendChild(dot);
+    if (dotsWrap) {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "scene-dot" + (idx === 0 ? " is-active" : "");
+      dot.setAttribute("role", "tab");
+      dot.setAttribute("aria-label", `Scene ${idx + 1}: ${ch.title}`);
+      dot.addEventListener("click", () => goToScene(idx));
+      dotsWrap.appendChild(dot);
+    }
 
     const li = document.createElement("li");
     const btn = document.createElement("button");
@@ -86,9 +88,9 @@
     });
     document.querySelectorAll(".scene-dot").forEach((d, i) => d.classList.toggle("is-active", i === current));
     document.querySelectorAll(".chapter-item").forEach((c, i) => c.classList.toggle("is-current", i === current));
-    btnPrev.disabled = current === 0;
-    btnNext.disabled = current === scenes.length - 1;
-    if (current > 0) swipeHint.classList.add("is-hidden");
+    if (btnPrev) btnPrev.disabled = current === 0;
+    if (btnNext) btnNext.disabled = current === scenes.length - 1;
+    if (current > 0 && swipeHint) swipeHint.classList.add("is-hidden");
   }
 
   function triggerBrushTransition() {
@@ -145,8 +147,8 @@
     });
   }
 
-  btnPrev.addEventListener("click", prevScene);
-  btnNext.addEventListener("click", nextScene);
+  if (btnPrev) btnPrev.addEventListener("click", prevScene);
+  if (btnNext) btnNext.addEventListener("click", nextScene);
   btnReplay.addEventListener("click", () => {
     autoplay = true;
     if (btnAutoplay) btnAutoplay.setAttribute("aria-pressed", "true");
