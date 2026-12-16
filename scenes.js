@@ -199,6 +199,7 @@
 
     scene4: () => `
       <img class="scene-bg-img layer-sky" src="assets/scene4-bg.jpg" alt="" />
+      <img class="mehndi-illustration stagger-item" style="--d: 0.9s" src="assets/mehndi-couple.png" alt="Pahadi Mehndi Celebration" />
       ${svgWrap(`
         ${starlightGlints()}
         ${floatingSparkles("#FDE68A", 10, "firefly-drift")}
