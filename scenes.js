@@ -217,6 +217,13 @@
       `, 'class="scene-overlay-svg"')}
     `,
 
+    baraat: () => `
+      <img class="scene-bg-img layer-sky" src="assets/baraat-swagat.jpg" alt="" />
+      ${svgWrap(`
+        ${floatingSparkles("#FDE68A", 6)}
+      `, 'class="scene-overlay-svg"')}
+    `,
+
     scene6: () => `
       <img class="scene-bg-img layer-sky" src="assets/scene6-bg.jpg" alt="" />
       ${svgWrap(`
