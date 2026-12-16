@@ -147,17 +147,17 @@ body {
   }
 }
 
-/* Top HUD */
+/* Music HUD (bottom-right) */
 .top-hud {
   position: absolute;
-  top: max(12px, env(safe-area-inset-top));
-  left: 12px;
-  right: 12px;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  right: 14px;
+  top: auto;
+  left: auto;
   z-index: 25;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  justify-content: flex-end;
   pointer-events: none;
 }
 
