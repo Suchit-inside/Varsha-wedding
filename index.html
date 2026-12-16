@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@500;600&family=Pinyon+Script&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=34" />
+  <link rel="stylesheet" href="styles.css?v=35" />
 </head>
 <body>
   <!-- Global SVG defs for watercolor paper grain, brush-stroke masks & soft glow -->
@@ -70,18 +70,9 @@
       <header class="top-hud">
         <div></div>
         <div class="hud-right">
-          <button type="button" class="hud-pill hud-pill--icon" id="btnMusic" aria-pressed="false" aria-label="Play background music" title="Play / Pause Music">
-            <svg class="icon-music-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 18V5l12-2v13" />
-              <circle cx="6" cy="18" r="3" />
-              <circle cx="18" cy="16" r="3" />
-              <line x1="2" y1="2" x2="22" y2="22" />
-            </svg>
-            <svg class="icon-music-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 18V5l12-2v13" />
-              <circle cx="6" cy="18" r="3" />
-              <circle cx="18" cy="16" r="3" />
-            </svg>
+          <button type="button" class="hud-pill hud-pill--gramophone" id="btnMusic" aria-pressed="false" aria-label="Play background music" title="Play / Pause Music">
+            <img class="gramophone-icon" src="assets/music_icon_web.webp" alt="" draggable="false" />
+            <span class="ctl-notes" aria-hidden="true"><span>&#9834;</span><span>&#9835;</span><span>&#9833;</span></span>
           </button>
         </div>
       </header>
