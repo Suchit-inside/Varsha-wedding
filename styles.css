@@ -349,14 +349,13 @@ body {
 
 .haldi-illustration {
   position: absolute;
-  left: 50%;
-  bottom: 3cqh;
-  width: 22.5cqh;
+  left: 18%;
+  bottom: 20.5cqh;
+  width: 11.5cqh;
   height: auto;
-  margin-left: -11.25cqh;
   z-index: 6;
   pointer-events: none;
-  filter: drop-shadow(0 8px 14px rgba(24, 18, 8, 0.35));
+  filter: drop-shadow(0 6px 10px rgba(24, 18, 8, 0.32));
 }
 
 .outro-top-veil {

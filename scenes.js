@@ -208,7 +208,7 @@
 
     scene5: () => `
       <img class="scene-bg-img layer-sky" src="assets/scene5-bg.jpg" alt="" />
-      <img class="haldi-illustration stagger-item" style="--d: 0.9s" src="assets/haldi-musicians.png" alt="Pahadi Haldi Musicians" />
+      <img class="haldi-illustration stagger-item" style="--d: 0.9s" src="assets/haldi-musicians-left.png" alt="Pahadi Haldi Musicians" />
       ${svgWrap(`
         ${floatingPetals(["#F59E0B", "#FBBF24", "#FDE047"])}
         ${warmGlowHalo(172, 616, 10, "lantern-glow")}
