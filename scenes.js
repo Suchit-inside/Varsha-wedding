@@ -208,7 +208,22 @@
 
     scene5: () => `
       <img class="scene-bg-img layer-sky" src="assets/scene5-bg.jpg" alt="" />
-      <img class="haldi-illustration stagger-item" style="--d: 0.9s" src="assets/haldi-musicians-left.png" alt="Pahadi Haldi Musicians" />
+      <svg class="haldi-land" viewBox="0 0 450 200" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="haldi-stone" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#E7D8BE" />
+            <stop offset="45%" stop-color="#D9C4A1" />
+            <stop offset="100%" stop-color="#C6AD86" />
+          </linearGradient>
+        </defs>
+        <!-- Soft water reflection / edge shadow -->
+        <path d="M0 92 Q130 56 260 72 T450 105 L450 200 L0 200 Z" fill="rgba(42, 68, 78, 0.28)" />
+        <!-- Warm sandstone poolside terrace -->
+        <path d="M0 96 Q130 60 260 76 T450 110 L450 200 L0 200 Z" fill="url(#haldi-stone)" stroke="#C2A980" stroke-width="2" />
+        <!-- Subtle stone tile lines -->
+        <path d="M40 128 L190 122 M230 132 L390 138 M80 162 L270 158 M290 168 L420 172" stroke="rgba(148, 118, 76, 0.26)" stroke-width="1.4" stroke-linecap="round" />
+      </svg>
+      <img class="haldi-illustration stagger-item" style="--d: 0.9s" src="assets/haldi-musicians.png" alt="Pahadi Haldi Musicians" />
       ${svgWrap(`
         ${floatingPetals(["#F59E0B", "#FBBF24", "#FDE047"])}
         ${warmGlowHalo(172, 616, 10, "lantern-glow")}
