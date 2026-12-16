@@ -2,14 +2,13 @@
   "use strict";
 
   const CHAPTERS = [
-    { id: 0, title: "Dr. Varsha & Dr. Manav", meta: "VM — The Beginning of Our Favourite Story" },
+    { id: 0, title: "Dr. Varsha & Dr. Manav", meta: "The Beginning of Our Favourite Story" },
     { id: 1, title: "Save the Date", meta: "15 Feb 2027 • Circle the Date" },
     { id: 2, title: "Wedding Invitation", meta: "Negi & Yadav Families" },
     { id: 3, title: "Green Gala (Mehndi)", meta: "14 Feb 2027 • 7:00 PM Onwards" },
     { id: 4, title: "Turmeric & Tinsel (Haldi)", meta: "15 Feb 2027 • 9:00 AM Onwards" },
-    { id: 5, title: "Baraat Swagat", meta: "15 Feb 2027 • 7:00 PM" },
-    { id: 6, title: "The Golden Vows (Wedding)", meta: "15 Feb 2027 • 7:00 PM Onwards" },
-    { id: 7, title: "Regards & Contact", meta: "All Negi Family & Relatives • 9582012577" },
+    { id: 5, title: "The Golden Vows (Wedding)", meta: "15 Feb 2027 • 7:00 PM Onwards" },
+    { id: 6, title: "Regards & Contact", meta: "All Negi Family & Relatives • 9582012577" },
   ];
 
   // ~70 seconds total across 7 scenes (10s each)
