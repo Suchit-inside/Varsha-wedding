@@ -208,19 +208,13 @@
 
     scene5: () => `
       <img class="scene-bg-img layer-sky" src="assets/scene5-bg.jpg" alt="" />
+      <img class="haldi-illustration stagger-item" style="--d: 0.9s" src="assets/haldi-musicians.png" alt="Pahadi Haldi Musicians" />
       ${svgWrap(`
         ${floatingPetals(["#F59E0B", "#FBBF24", "#FDE047"])}
         ${warmGlowHalo(172, 616, 10, "lantern-glow")}
         ${warmGlowHalo(206, 616, 10, "lantern-glow")}
         ${warmGlowHalo(242, 616, 10, "lantern-glow")}
         ${birdFlock(365, 425, "bird-flock", "#6B5E42")}
-      `, 'class="scene-overlay-svg"')}
-    `,
-
-    baraat: () => `
-      <img class="scene-bg-img layer-sky" src="assets/baraat-swagat.jpg" alt="" />
-      ${svgWrap(`
-        ${floatingSparkles("#FDE68A", 6)}
       `, 'class="scene-overlay-svg"')}
     `,
 

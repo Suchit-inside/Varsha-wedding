@@ -347,6 +347,18 @@ body {
   filter: drop-shadow(0 10px 18px rgba(16, 10, 6, 0.52));
 }
 
+.haldi-illustration {
+  position: absolute;
+  left: 50%;
+  bottom: 3cqh;
+  width: 22.5cqh;
+  height: auto;
+  margin-left: -11.25cqh;
+  z-index: 6;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 14px rgba(24, 18, 8, 0.35));
+}
+
 .outro-top-veil {
   position: absolute;
   top: 110px;
@@ -780,37 +792,6 @@ body {
 
 .scene-content--wedding {
   padding: 21.5cqh 18px 0;
-}
-
-.scene-content--baraat {
-  padding: 5.5cqh 16px 0;
-}
-
-.baraat-header-card {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 1.2cqh 3.2cqh 1.4cqh;
-  border-radius: 18px;
-  background: rgba(250, 245, 235, 0.84);
-  backdrop-filter: blur(4px);
-  border: 1px solid rgba(184, 134, 11, 0.35);
-  box-shadow: 0 8px 24px rgba(60, 38, 32, 0.12);
-}
-
-.event-script-title--baraat {
-  color: #8b1e24;
-  font-size: 5.4cqh;
-  max-width: 100%;
-  white-space: nowrap;
-}
-
-.event-date--baraat {
-  margin-top: 0.4cqh;
-  font-size: 1.65cqh;
-  font-weight: 600;
-  color: #4a352d;
-  letter-spacing: 0.06em;
 }
 
 .event-sub-paren {
